@@ -1,0 +1,44 @@
+/* ... resto de estilos de .hero-subtitle y .btn-primary-custom */
+
+/* --- ESTILOS PARA LA SECCIÓN DE SERVICIOS --- */
+
+/* Colores generales de la sección */
+.text-dark-custom {
+  color: var(--color-secundario);
+  /* Negro */
+}
+
+.text-primary-custom {
+  color: var(--color-principal) !important;
+  /* Rojo */
+}
+
+/* Estilo para resaltar las tarjetas principales */
+.card-highlight {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Efecto Hover para destacar las tarjetas */
+.card-highlight:hover {
+  transform: translateY(-5px);
+  /* Se eleva ligeramente */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+  /* Sombra más pronunciada */
+}
+
+/* Iconos de las tarjetas */
+.icon-primary {
+  font-size: 3rem;
+  color: var(--color-principal);
+  /* Iconos en rojo */
+  display: block;
+}
+
+/* Estilo para la lista de servicios complementarios */
+.services-list li {
+  font-size: 1.05rem;
+  color: var(--color-texto-oscuro);
+}

@@ -1,0 +1,300 @@
+/* =========================================
+   1. CONTENEDOR PRINCIPAL
+   ========================================= */
+.wa-float-container {
+  position: fixed !important;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647 !important; /* Capa máxima */
+  
+  display: flex;
+  flex-direction: row; /* Texto a la izquierda, icono a la derecha */
+  align-items: center;
+  justify-content: flex-end;
+  
+  gap: 12px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  pointer-events: none; /* Clicks a través de lo transparente */
+}
+
+.wa-float-container * {
+  pointer-events: auto; /* Interactuar con botones */
+}
+
+/* =========================================
+   2. ETIQUETA DE TEXTO
+   ========================================= */
+.wa-label {
+  background: #ffffff;
+  color: #333;
+  padding: 10px 14px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+  transition: all 0.3s ease;
+  
+  /* IMPORTANTE: Flex para centrar contenido */
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  
+  /* Animación de entrada */
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: fadeInLabel 0.4s forwards 0.5s;
+  
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 999;
+}
+
+.wa-label strong {
+  color: #2db742; /* Color verde corporativo */
+  font-weight: 700;
+}
+
+.wa-label span {
+  display: block;
+  color: #555;
+  font-size: 13px;
+}
+
+/* Animación */
+@keyframes fadeInLabel {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Ocultar etiqueta SOLO cuando el panel de chat se abre */
+.wa-float-container.active .wa-label {
+  display: none !important;
+}
+
+/* =========================================
+   3. PANEL PRINCIPAL (CARD)
+   ========================================= */
+.wa-panel {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 320px;
+  max-width: 90vw;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 2147483648;
+  
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.wa-panel.active {
+  display: block;
+  animation: fadeInUp 0.3s forwards;
+}
+
+/* Header Verde */
+.wa-panel-header {
+  background: linear-gradient(135deg, #2db742 0%, #209c36 100%);
+  padding: 20px;
+  color: white;
+}
+.wa-header-flex {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.wa-header-icon { font-size: 28px; }
+.wa-header-texts h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.wa-header-texts p { margin: 3px 0 0 0; font-size: 12px; opacity: 0.9; }
+
+.wa-response-text {
+  background: #f9f9f9;
+  color: #777;
+  font-size: 11px;
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 0px;
+}
+
+/* Cuerpo */
+.wa-panel-body {
+  padding: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #f4f6f8;
+}
+
+/* =========================================
+   4. ESTILOS DEL ACORDEÓN (CIUDADES)
+   ========================================= */
+.wa-item {
+  background: #fff;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+
+.wa-city {
+  padding: 12px 15px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #444;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  transition: background 0.2s;
+}
+.wa-city:hover { background-color: #fbfbfb; }
+.wa-city i { color: #bbb; transition: transform 0.3s ease; font-size: 12px; }
+.wa-city.open { color: #2db742; }
+.wa-city.open i { transform: rotate(180deg); color: #2db742; }
+
+.wa-sedes { display: none; background: #fff; border-top: 1px solid #f0f0f0; }
+.wa-sedes a {
+  display: flex; align-items: center;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #666;
+  font-size: 14px;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.wa-sedes a:hover {
+  background-color: #e6f8ee;
+  color: #075e54;
+  border-left: 3px solid #2db742;
+  padding-left: 25px;
+}
+.wa-sedes a::before {
+  content: "\f232";
+  font-family: "Font Awesome 6 Brands";
+  margin-right: 10px;
+  color: #2db742;
+  font-size: 16px;
+}
+
+/* =========================================
+   5. BOTÓN FLOTANTE
+   ========================================= */
+.wa-float-btn {
+  width: 60px;
+  height: 60px;
+  background-color: #2db742;
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.wa-float-btn:hover { transform: scale(1.1); background-color: #25a53a; }
+.wa-float-btn.opened { transform: rotate(0deg); background-color: #25a53a; box-shadow: none; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =======================================================
+   SOLUCIÓN NUCLEAR PARA MÓVIL
+   ======================================================= */
+@media screen and (max-width: 768px) {
+  
+  /* 1. ESTRATEGIA DE ANCHO COMPLETO */
+  .wa-float-container {
+    /* Ocupamos todo el ancho de la pantalla */
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 15px !important;
+    width: 100% !important;
+    height: auto !important;
+    
+    /* Alineamos todo a la derecha usando Flexbox */
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important; /* Empuja todo a la derecha */
+    align-items: center !important;
+    
+    padding-right: 15px !important; /* Margen derecho seguro */
+    box-sizing: border-box !important;
+    
+    pointer-events: none; /* Dejar pasar clicks en la zona vacía izquierda */
+    z-index: 2147483647 !important;
+  }
+
+  /* Reactivar clicks en los hijos */
+  .wa-float-container * {
+    pointer-events: auto !important;
+  }
+
+  /* 2. FORZAR ETIQUETA VISIBLE */
+  .wa-label {
+    /* Forzamos visualización */
+    display: flex !important; 
+    flex-direction: column !important;
+    justify-content: center !important;
+    
+    /* Eliminamos cualquier cosa que la oculte */
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
+    
+    /* Estética Móvil */
+    background: white !important;
+    color: #333 !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+    margin-right: 0px !important; /* Espacio entre texto y botón */
+    
+    /* Asegurar tamaño */
+    width: auto !important;
+    height: auto !important;
+    white-space: nowrap !important;
+  }
+
+  /* Textos internos */
+  .wa-label strong {
+    font-size: 13px !important;
+    color: #2db742 !important;
+    line-height: 1.2 !important;
+  }
+  .wa-label span {
+    font-size: 11px !important;
+    color: #666 !important;
+    display: block !important;
+  }
+
+  /* 3. BOTÓN FLOTANTE */
+  .wa-float-btn {
+    width: 55px !important;
+    height: 55px !important;
+    font-size: 28px !important;
+    flex-shrink: 0 !important; /* Prohibido aplastar el botón */
+  }
+
+  /* Ocultar etiqueta si se abre el panel (para que no estorbe) */
+  .wa-panel.active ~ .wa-label,
+  body:has(.wa-panel.active) .wa-label {
+    display: none !important;
+  }
+}

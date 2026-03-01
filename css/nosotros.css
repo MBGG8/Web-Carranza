@@ -1,0 +1,189 @@
+/*
+====================================
+  VARIABLES CSS - COLORES DE MARCA
+====================================
+*/
+:root {
+  --color-rojo: #e10600;
+  /* Rojo corporativo */
+  --color-negro: #0f0f0f;
+  /* Negro corporativo */
+  --color-blanco: #ffffff;
+  --color-gris: #f4f4f4;
+  /* Gris claro para fondos sutiles */
+  --color-texto-oscuro: #222;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.15);
+  /* Sombra para tarjetas */
+}
+
+/*
+====================================
+  BASE Y TIPOGRAFÍA
+====================================
+*/
+body {
+  /* 🌟 MEJORA: Tipografía Poppins para un look moderno */
+  font-family: "Poppins", sans-serif;
+  background-color: var(--color-blanco);
+  color: var(--color-texto-oscuro);
+}
+
+/* BOTONES */
+.btn-primary {
+  background-color: var(--color-rojo);
+  border: none;
+  box-shadow: var(--sombra);
+}
+
+.btn-primary:hover {
+  background-color: #b90400;
+  transform: translateY(-2px);
+}
+
+/*
+====================================
+  ELEMENTOS GENERALES
+====================================
+*/
+
+/* CARDS / PILARES DE SERVICIO */
+.card,
+.service-card {
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  transition: all 0.3s ease;
+  /* 🌟 MEJORA: Borde sutil para definir mejor la tarjeta */
+  border: 1px solid var(--color-gris);
+}
+
+.card:hover,
+.service-card:hover {
+  transform: translateY(-6px);
+}
+
+/* SECCIONES */
+section {
+  padding: 80px 0;
+}
+
+/* TITULOS */
+h1,
+h2,
+h3 {
+  font-weight: 800;
+}
+
+/* ANIMACIONES (Mantenidas) */
+.fade-in {
+  animation: fade 0.5s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*
+====================================
+  ESTILOS DE PÁGINA ESPECÍFICA (NOSOTROS)
+====================================
+*/
+
+/* ===== NAVBAR PRO (Mantenido) ===== */
+.navbar-pro {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  min-height: 64px;
+}
+
+.navbar-pro .navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.logo-navbar {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 576px) {
+  .logo-navbar {
+    height: 32px;
+  }
+}
+
+/* Hero About Us (Mantenido) */
+.hero-about h1 {
+  font-size: 4rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-about .breadcrumb a {
+  color: var(--color-rojo);
+  /* Usando la variable para el color */
+}
+
+.hero-about .breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.hero-about .breadcrumb .active {
+  color: var(--color-blanco);
+}
+
+.overlay {
+  z-index: 1;
+}
+
+.hero-about .container {
+  z-index: 2;
+}
+
+/* 🌟 MEJORA: Acento de marca en la sección 'Sobre Nosotros' */
+.experiencia-destacada {
+  border-left: 4px solid var(--color-rojo);
+  padding-left: 15px;
+  margin-left: -15px;
+  /* Compensa el padding-left para mantener alineación visual */
+  font-size: 1.1rem;
+}
+
+/* 🌟 MEJORA: Uso consistente del color rojo corporativo */
+.text-danger {
+  color: var(--color-rojo) !important;
+}
+
+/* 🌟 MEJORA: Estilo de badges de pago (Negro y Blanco) */
+.badge.bg-secondary {
+  background-color: var(--color-negro) !important;
+  color: var(--color-blanco);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.75em 1.25em !important;
+  border-radius: 8px;
+}
+
+/* 🌟 MEJORA: Estilo de tabla de Sedes */
+.table thead {
+  background-color: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: var(--color-gris);
+  /* Raya de la tabla en gris claro */
+}
+
+.breadcrumb-white,
+.breadcrumb-white a,
+.breadcrumb-white .breadcrumb-item::before {
+  color: #ffffff;
+}

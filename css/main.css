@@ -1,0 +1,43 @@
+/*
+====================================
+  VARIABLES CSS - COLORES DE MARCA
+====================================
+*/
+:root {
+  --color-rojo: #e10600;
+  /* Rojo corporativo */
+  --color-negro: #0f0f0f;
+  /* Negro corporativo */
+  --color-blanco: #ffffff;
+  --color-gris: #f4f4f4;
+  /* Gris claro para fondos sutiles */
+  --color-texto-oscuro: #222;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.15);
+  /* Sombra para tarjetas */
+}
+
+/*
+====================================
+  BASE Y TIPOGRAFÍA
+====================================
+*/
+body {
+  /* 🌟 MEJORA: Tipografía Poppins para un look moderno */
+  font-family: "Poppins", sans-serif;
+  background-color: var(--color-blanco);
+  color: var(--color-texto-oscuro);
+}
+
+/* BOTONES */
+.btn-primary {
+  background-color: var(--color-rojo);
+  border: none;
+  box-shadow: var(--sombra);
+}
+
+.btn-primary:hover {
+  background-color: #b90400;
+  transform: translateY(-2px);
+}
+
+

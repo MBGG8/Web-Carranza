@@ -1,0 +1,75 @@
+<head>
+  <link rel="stylesheet" href="./css/whatsapp.css" />
+</head>
+<div class="wa-float-container" id="waContainer">
+  <div class="wa-label">
+    <strong>¿Necesita ayuda?</strong>
+    <span>Chatea con nosotros</span>
+  </div>
+
+  <div class="wa-panel" id="waPanel">
+    <div class="wa-panel-header">
+      <div class="wa-header-flex">
+        <i class="fa-brands fa-whatsapp wa-header-icon"></i>
+        <div class="wa-header-texts">
+          <h3>Atención al Cliente</h3>
+          <p>Selecciona una sede para iniciar chat.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wa-response-text">Suelen responder en menos de 5 minutos</div>
+
+    <div class="wa-panel-body">
+      <div class="wa-item">
+        <div class="wa-city" data-target="trujillo">
+          📍 Trujillo <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="wa-sedes" id="trujillo">
+          <a href="https://wa.link/sdodzs" target="_blank">América Sur</a>
+          <a href="https://wa.link/jp2cw1" target="_blank">Vallejo</a>
+          <a href="https://wa.link/jp2cw1" target="_blank">Natasha Alta</a>
+        </div>
+      </div>
+
+      <div class="wa-item">
+        <div class="wa-city" data-target="chiclayo">
+          📍 Chiclayo <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="wa-sedes" id="chiclayo">
+          <a href="https://wa.link/ved1d1" target="_blank">Leguía</a>
+          <a href="https://wa.link/r4rn3d" target="_blank">Panamericana</a>
+          <a href="https://wa.link/c84pnn" target="_blank">Grau</a>
+        </div>
+      </div>
+
+      <div class="wa-item">
+        <div class="wa-city" data-target="piura">
+          📍 Piura <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="wa-sedes" id="piura">
+          <a href="https://wa.link/c84pnn" target="_blank">Sánchez Cerro</a>
+          <a href="https://wa.link/4b8z78" target="_blank">Tienda Grau</a>
+        </div>
+      </div>
+
+      <div class="wa-item">
+        <div class="wa-city" data-target="lima">
+          📍 Lima <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="wa-sedes" id="lima">
+          <a href="https://wa.link/le6fl8" target="_blank">Santa Anita</a>
+          <a href="https://wa.link/x7hqgk" target="_blank">Naciones Unidas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button
+    id="waToggle"
+    class="wa-float-btn"
+    type="button"
+    aria-label="Abrir WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp" id="waIcon"></i>
+  </button>
+</div>
