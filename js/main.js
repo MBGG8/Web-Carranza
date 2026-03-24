@@ -8,7 +8,7 @@
    0. CONFIGURACIÓN INICIAL (IMPORTANTE)
 ================================================= */
 // Define aquí tu subcarpeta. Si lo mueves a la raíz en el futuro, déjalo vacío "".
-const BASE_PATH = "/web"; 
+const BASE_PATH = "";
 
 const CACHE = {
   pages: new Map(),
@@ -57,8 +57,8 @@ const getRoute = () => {
 
 const navigateTo = (routeUrl) => {
   // Aseguramos que la URL tenga la base "/web"
-  const fullPath = routeUrl.startsWith(BASE_PATH) 
-    ? routeUrl 
+  const fullPath = routeUrl.startsWith(BASE_PATH)
+    ? routeUrl
     : `${BASE_PATH}/${routeUrl.replace(/^\/+/, "")}`;
 
   // Evitar recarga si ya estamos ahí
@@ -76,16 +76,16 @@ const fetchHtml = async (relativePath, type) => {
   // Construimos la ruta absoluta usando la BASE
   // Ej: "/web" + "/pages/inicio.html"
   const fullUrl = `${BASE_PATH}${relativePath}`;
-  
-  const cacheMap = type === 'page' ? CACHE.pages : CACHE.components;
-  
+
+  const cacheMap = type === "page" ? CACHE.pages : CACHE.components;
+
   if (cacheMap.has(fullUrl)) {
     return cacheMap.get(fullUrl);
   }
 
   const res = await fetch(fullUrl);
   if (!res.ok) throw new Error(`Error loading ${fullUrl} (${res.status})`);
-  
+
   const html = await res.text();
   cacheMap.set(fullUrl, html);
   return html;
@@ -93,7 +93,7 @@ const fetchHtml = async (relativePath, type) => {
 
 const loadComponent = async (name, targetId) => {
   try {
-    const html = await fetchHtml(`/components/${name}.html`, 'component');
+    const html = await fetchHtml(`/components/${name}.html`, "component");
     const target = document.getElementById(targetId);
     if (target) target.innerHTML = html;
   } catch (err) {
@@ -121,9 +121,9 @@ const handleRouteChange = async () => {
   const path = `/pages/${pageName}.html`;
 
   try {
-    const pageHtml = await fetchHtml(path, 'page');
+    const pageHtml = await fetchHtml(path, "page");
     app.innerHTML = pageHtml;
-    
+
     updateSEO(pageName);
     window.scrollTo(0, 0);
     updateActiveLink(route);
@@ -133,13 +133,12 @@ const handleRouteChange = async () => {
       await Promise.all([
         loadComponent("hero", "hero-container"),
         loadComponent("servicios-component", "servicios-container"),
-        loadComponent("contact-component", "contacto-component-container")
+        loadComponent("contact-component", "contacto-component-container"),
       ]);
-      
+
       initMapLogic();
       setTimeout(renderRecaptcha, 100);
     }
-
   } catch (err) {
     console.error("Router Error:", err);
     app.innerHTML = `<div style="text-align:center; padding:50px;">
@@ -159,16 +158,22 @@ const updateActiveLink = (route) => {
 
   // Construimos el href que buscamos (ej: "/web/nosotros")
   const targetSuffix = route === "inicio" ? "" : route;
-  
+
   for (const link of links) {
     const href = link.getAttribute("href");
     // Verificamos si el href termina con la ruta actual
-    if (href && (href.endsWith(`/${targetSuffix}`) || href.endsWith(`/${targetSuffix}/`))) {
-       link.classList.add("active");
+    if (
+      href &&
+      (href.endsWith(`/${targetSuffix}`) || href.endsWith(`/${targetSuffix}/`))
+    ) {
+      link.classList.add("active");
     }
     // Caso especial para inicio "/"
-    if (route === "inicio" && (href === BASE_PATH || href === `${BASE_PATH}/`)) {
-       link.classList.add("active");
+    if (
+      route === "inicio" &&
+      (href === BASE_PATH || href === `${BASE_PATH}/`)
+    ) {
+      link.classList.add("active");
     }
   }
 };
@@ -192,16 +197,66 @@ const initCaptchaLogic = () => generateCaptcha();
 
 // --- MAPAS (BRANCHES) ---
 const BRANCHES = {
-  1: { city: "trujillo", name: "América Sur", map: "https://www.google.com/maps?q=Av%20America%20Sur%20823%20Trujillo&output=embed", html: `<strong>Sede América Sur</strong><br>Av. América Sur N° 823, Trujillo<br>📞 943 189 207<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
-  2: { city: "trujillo", name: "Vallejo", map: "https://www.google.com/maps?q=Av%20Cesar%20Vallejo%20La%20Rinconada%20Trujillo&output=embed", html: `<strong>Sede Vallejo</strong><br>Av. César Vallejo Mz 4 Lt 6 – Urb. La Rinconada<br>📞 960 809 933<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
-  3: { city: "trujillo", name: "Natasha", map: "https://www.google.com/maps?q=Urb%20Natasha%20Alta%20Trujillo&output=embed", html: `<strong>Sede Natasha</strong><br>Urb. Natasha Alta – Av. América Oeste<br>📞 960 809 933<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
-  4: { city: "chiclayo", name: "Leguía", map: "https://www.google.com/maps?q=Av%20Augusto%20B%20Leguia%201170%20Chiclayo&output=embed", html: `<strong>Sede Leguía</strong><br>Av. Augusto B. Leguía 1170 – José Leonardo Ortiz<br>📞 979 914 151<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
-  5: { city: "chiclayo", name: "Panamericana", map: "https://www.google.com/maps?q=Av%20Leguia%20Autopista%20Chiclayo&output=embed", html: `<strong>Sede Panamericana</strong><br>Av. Leguía y Autopista Chiclayo<br>📞 948 585 819<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
-  6: { city: "chiclayo", name: "Grau", map: "https://www.google.com/maps?q=Av%20Miguel%20Grau%201188%20Chiclayo&output=embed", html: `<strong>Sede Grau</strong><br>Av. Miguel Grau 1188 – Urb. Café Perú<br>📞 998 160 894<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
-  7: { city: "piura", name: "Sánchez Cerro", map: "https://www.google.com/maps?q=Prolongacion%20Sanchez%20Cerro%20Piura&output=embed", html: `<strong>Sede Sánchez Cerro</strong><br>Prol. Sánchez Cerro Mz L Lt 01<br>📞 998 160 894<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
-  8: { city: "piura", name: "Tienda Grau", map: "https://www.google.com/maps?q=Av%20Grau%201871%20Piura&output=embed", html: `<strong>Sede Tienda Grau</strong><br>Av. Grau 1871 – Urb. Magisterial<br>📞 999 893 018<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
-  9: { city: "lima", name: "Santa Anita", map: "https://www.google.com/maps?q=Santa%20Anita%20Lima&output=embed", html: `<strong>Sede Santa Anita</strong><br>Res. Santa Anita Mz C-7 Lt 14<br>📞 996 780 629<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
-  10: { city: "lima", name: "Naciones Unidas", map: "https://www.google.com/maps?q=Calle%20Naciones%20Unidas%201455%20Lima&output=embed", html: `<strong>Sede Naciones Unidas</strong><br>Calle Naciones Unidas 1455 – Cercado<br>📞 952 231 650<br>⏰ Lun–Sáb 8:30 am – 6:30 pm` },
+  1: {
+    city: "trujillo",
+    name: "América Sur",
+    map: "https://www.google.com/maps?q=Av%20America%20Sur%20823%20Trujillo&output=embed",
+    html: `<strong>Sede América Sur</strong><br>Av. América Sur N° 823, Trujillo<br>📞 943 189 207<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
+  2: {
+    city: "trujillo",
+    name: "Vallejo",
+    map: "https://www.google.com/maps?q=Av%20Cesar%20Vallejo%20La%20Rinconada%20Trujillo&output=embed",
+    html: `<strong>Sede Vallejo</strong><br>Av. César Vallejo Mz 4 Lt 6 – Urb. La Rinconada<br>📞 960 809 933<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
+  3: {
+    city: "trujillo",
+    name: "Natasha",
+    map: "https://www.google.com/maps?q=Urb%20Natasha%20Alta%20Trujillo&output=embed",
+    html: `<strong>Sede Natasha</strong><br>Urb. Natasha Alta – Av. América Oeste<br>📞 960 809 933<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
+  4: {
+    city: "chiclayo",
+    name: "Leguía",
+    map: "https://www.google.com/maps?q=Av%20Augusto%20B%20Leguia%201170%20Chiclayo&output=embed",
+    html: `<strong>Sede Leguía</strong><br>Av. Augusto B. Leguía 1170 – José Leonardo Ortiz<br>📞 979 914 151<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
+  5: {
+    city: "chiclayo",
+    name: "Panamericana",
+    map: "https://www.google.com/maps?q=Av%20Leguia%20Autopista%20Chiclayo&output=embed",
+    html: `<strong>Sede Panamericana</strong><br>Av. Leguía y Autopista Chiclayo<br>📞 948 585 819<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
+  6: {
+    city: "chiclayo",
+    name: "Grau",
+    map: "https://www.google.com/maps?q=Av%20Miguel%20Grau%201188%20Chiclayo&output=embed",
+    html: `<strong>Sede Grau</strong><br>Av. Miguel Grau 1188 – Urb. Café Perú<br>📞 998 160 894<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
+  7: {
+    city: "piura",
+    name: "Sánchez Cerro",
+    map: "https://www.google.com/maps?q=Prolongacion%20Sanchez%20Cerro%20Piura&output=embed",
+    html: `<strong>Sede Sánchez Cerro</strong><br>Prol. Sánchez Cerro Mz L Lt 01<br>📞 998 160 894<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
+  8: {
+    city: "piura",
+    name: "Tienda Grau",
+    map: "https://www.google.com/maps?q=Av%20Grau%201871%20Piura&output=embed",
+    html: `<strong>Sede Tienda Grau</strong><br>Av. Grau 1871 – Urb. Magisterial<br>📞 999 893 018<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
+  9: {
+    city: "lima",
+    name: "Santa Anita",
+    map: "https://www.google.com/maps?q=Santa%20Anita%20Lima&output=embed",
+    html: `<strong>Sede Santa Anita</strong><br>Res. Santa Anita Mz C-7 Lt 14<br>📞 996 780 629<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
+  10: {
+    city: "lima",
+    name: "Naciones Unidas",
+    map: "https://www.google.com/maps?q=Calle%20Naciones%20Unidas%201455%20Lima&output=embed",
+    html: `<strong>Sede Naciones Unidas</strong><br>Calle Naciones Unidas 1455 – Cercado<br>📞 952 231 650<br>⏰ Lun–Sáb 8:30 am – 6:30 pm`,
+  },
 };
 
 window.changeMap = (id, btn) => {
@@ -210,12 +265,16 @@ window.changeMap = (id, btn) => {
   if (!map || !info) return;
   map.src = BRANCHES[id].map;
   info.innerHTML = BRANCHES[id].html;
-  document.querySelectorAll("#branchButtons button").forEach((b) => b.classList.remove("active"));
+  document
+    .querySelectorAll("#branchButtons button")
+    .forEach((b) => b.classList.remove("active"));
   btn.classList.add("active");
 };
 
 window.changeCity = (city, btn) => {
-  document.querySelectorAll("#cityButtons button").forEach((b) => b.classList.remove("active"));
+  document
+    .querySelectorAll("#cityButtons button")
+    .forEach((b) => b.classList.remove("active"));
   btn.classList.add("active");
   const container = document.getElementById("branchButtons");
   container.innerHTML = "";
@@ -252,7 +311,8 @@ document.addEventListener("submit", function (e) {
     const nombre = document.getElementById("input-nombre").value.trim();
     const apellido = document.getElementById("input-apellido").value.trim();
     const email = document.getElementById("input-email").value.trim();
-    const asunto = document.getElementById("input-asunto").value.trim() || "Consulta Web";
+    const asunto =
+      document.getElementById("input-asunto").value.trim() || "Consulta Web";
     const mensaje = document.getElementById("input-mensaje").value.trim();
     const waMessage = `*CONTACTO WEB* 🚀%0A---------------------------%0A👤 *De:* ${nombre} ${apellido}%0A📧 *Email:* ${email}%0A📌 *Asunto:* ${asunto}%0A---------------------------%0A📝 *Mensaje:*%0A${mensaje}`;
     window.open(`https://wa.me/${phoneNumber}?text=${waMessage}`, "_blank");
@@ -268,7 +328,7 @@ const initApp = async () => {
   await Promise.all([
     loadComponent("navbar", "navbar-container"),
     loadComponent("footer", "footer"),
-    loadComponent("whatsapp-bubble", "whatsapp-container")
+    loadComponent("whatsapp-bubble", "whatsapp-container"),
   ]);
 
   window.addEventListener("popstate", handleRouteChange);
@@ -284,10 +344,10 @@ document.addEventListener("click", function (e) {
   if (link) {
     e.preventDefault();
     const href = link.getAttribute("href");
-    
+
     // Si el href ya incluye /web/, lo usamos tal cual
     // Si es una ruta relativa (ej: "nosotros"), navigateTo se encarga
-    
+
     // Extraemos la parte final de la ruta para pasarlo a navigateTo
     let route = href.replace(BASE_PATH, "").replace(/^\/+/, "");
     navigateTo(route);
@@ -305,7 +365,8 @@ document.addEventListener("click", function (e) {
     const isOpen = waPanel.classList.contains("active");
     waPanel.classList.toggle("active");
     waToggle.classList.toggle("opened");
-    if (waIcon) waIcon.className = isOpen ? "fa-brands fa-whatsapp" : "fa-solid fa-xmark";
+    if (waIcon)
+      waIcon.className = isOpen ? "fa-brands fa-whatsapp" : "fa-solid fa-xmark";
     return;
   }
 
@@ -314,8 +375,12 @@ document.addEventListener("click", function (e) {
     const targetId = cityHeader.getAttribute("data-target");
     const targetContent = document.getElementById(targetId);
     const isVisible = targetContent.style.display === "block";
-    document.querySelectorAll(".wa-sedes").forEach((el) => (el.style.display = "none"));
-    document.querySelectorAll(".wa-city").forEach((el) => el.classList.remove("open"));
+    document
+      .querySelectorAll(".wa-sedes")
+      .forEach((el) => (el.style.display = "none"));
+    document
+      .querySelectorAll(".wa-city")
+      .forEach((el) => el.classList.remove("open"));
     if (!isVisible) {
       targetContent.style.display = "block";
       cityHeader.classList.add("open");
@@ -323,7 +388,11 @@ document.addEventListener("click", function (e) {
     return;
   }
 
-  if (waPanel.classList.contains("active") && !waPanel.contains(e.target) && !waToggle.contains(e.target)) {
+  if (
+    waPanel.classList.contains("active") &&
+    !waPanel.contains(e.target) &&
+    !waToggle.contains(e.target)
+  ) {
     waPanel.classList.remove("active");
     waToggle.classList.remove("opened");
     if (waIcon) waIcon.className = "fa-brands fa-whatsapp";
@@ -334,6 +403,8 @@ const renderRecaptcha = () => {
   const container = document.getElementById("recaptcha-element");
   if (container && typeof grecaptcha !== "undefined") {
     container.innerHTML = "";
-    grecaptcha.render("recaptcha-element", { sitekey: "6Ldj7FosAAAAAIUfcSu24yB6b5pW2Vn33iYpiY_l" });
+    grecaptcha.render("recaptcha-element", {
+      sitekey: "6Ldj7FosAAAAAIUfcSu24yB6b5pW2Vn33iYpiY_l",
+    });
   }
 };
