@@ -1,55 +1,43 @@
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- HERO CONTACTO -->
+<section class="hero-nosotros" aria-label="Sedes Carranza Sabe de Llantas">
+  <div class="container position-relative" style="z-index:2">
+    <h1 class="display-3 fw-bold mb-3">Nuestras Sedes</h1>
+    <nav aria-label="Ruta de navegación (breadcrumb)">
+      <ol class="breadcrumb justify-content-center" style="background:transparent">
+        <li class="breadcrumb-item">
+          <a href="/web/" class="nav-link-custom text-white text-decoration-none">Inicio</a>
+        </li>
+        <li class="breadcrumb-item active text-white" aria-current="page">Sedes</li>
+      </ol>
+    </nav>
+  </div>
+</section>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
-
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-  />
-
-  <link rel="stylesheet" href="./css/nosotros.css" />
-  <title>Sobre Nosotros - Carranza Sabe de Llantas</title>
-</head>
-<section class="py-5 bg-light">
+<!-- SEDES -->
+<section class="sedes-section py-5">
   <div class="container">
-    <h2 class="fw-bold text-center mb-5">Ubícanos en</h2>
+
+    <!-- HORARIO GENERAL -->
+    <div class="alert alert-dark text-center mb-5" role="note">
+      <i class="bi bi-clock-fill me-2" aria-hidden="true"></i>
+      <strong>Horario de atención:</strong> Lunes a Sábados — 8:30 am a 6:30 pm
+    </div>
 
     <div class="row justify-content-center">
       <div class="col-lg-10">
-        <!-- HORARIO -->
-        <div class="alert alert-dark text-center">
-          <i class="bi bi-clock me-2"></i>
-          <strong>Horario General:</strong> Lunes a Sábados de 8:30 am a 6:30 pm
-        </div>
 
-        <!-- ================= TRUJILLO ================= -->
-        <h4 class="fw-bold text-danger mt-5 mb-3">TRUJILLO</h4>
+        <!-- ====== TRUJILLO ====== -->
+        <h2 class="fw-bold text-danger mt-4 mb-3">
+          <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>Trujillo
+        </h2>
         <div class="table-responsive mb-5">
-          <table
-            class="table table-striped table-hover align-middle shadow-sm bg-white rounded"
-          >
-            <thead
-              class="text-white"
-              style="background-color: var(--color-negro)"
-            >
+          <table class="table table-striped table-hover align-middle shadow-sm bg-white rounded">
+            <thead style="background-color:var(--c-negro); color:white">
               <tr>
-                <th style="width: 25%">Sede</th>
-                <th style="width: 45%">Dirección</th>
-                <th style="width: 30%" class="text-center">
-                  Teléfono / WhatsApp
-                </th>
+                <th scope="col" style="width:22%">Sede</th>
+                <th scope="col" style="width:43%">Dirección</th>
+                <th scope="col" style="width:20%" class="text-center">WhatsApp</th>
+                <th scope="col" style="width:15%" class="text-center">Mapa</th>
               </tr>
             </thead>
             <tbody>
@@ -57,12 +45,14 @@
                 <td class="fw-bold">América Sur</td>
                 <td>Av. América Sur N° 823</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51943189207"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>943 189 207
+                  <a href="https://wa.me/51943189207" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>943 189 207
+                  </a>
+                </td>
+                <td class="text-center">
+                  <a href="https://www.google.com/maps?q=-8.1091,-79.0484"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver América Sur en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
@@ -70,25 +60,33 @@
                 <td class="fw-bold">Vallejo</td>
                 <td>Av. César Vallejo Mz. 4 Lt. 6 – La Rinconada</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51960809933"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>960 809 933
+                  <a href="https://wa.me/51960809933" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>960 809 933
+                  </a>
+                </td>
+                <td class="text-center">
+                  <a href="https://www.google.com/maps/search/Av+Cesar+Vallejo+Mz4+La+Rinconada+Trujillo"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver Vallejo en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
               <tr>
-                <td class="fw-bold">Natasha Alta</td>
-                <td>Av. América Oeste – Urb. Natasha Alta</td>
+                <td class="fw-bold">
+                  Natasha Alta
+                  <span class="badge bg-danger ms-1" style="font-size:.65rem">Nueva</span>
+                </td>
+                <td>Urb. Natasha Alta – Av. América Oeste</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51999893038"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>999 893 038
+                  <a href="https://wa.me/51999893038" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>999 893 038
+                  </a>
+                </td>
+                <td class="text-center">
+                  <!-- ★ COORDENADAS EXACTAS para Natasha -->
+                  <a href="https://www.google.com/maps?q=-8.109799,-79.047745"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver Natasha Alta en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
@@ -96,22 +94,18 @@
           </table>
         </div>
 
-        <!-- ================= CHICLAYO ================= -->
-        <h4 class="fw-bold text-danger mb-3">CHICLAYO</h4>
+        <!-- ====== CHICLAYO ====== -->
+        <h2 class="fw-bold text-danger mb-3">
+          <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>Chiclayo
+        </h2>
         <div class="table-responsive mb-5">
-          <table
-            class="table table-striped table-hover align-middle shadow-sm bg-white rounded"
-          >
-            <thead
-              class="text-white"
-              style="background-color: var(--color-negro)"
-            >
+          <table class="table table-striped table-hover align-middle shadow-sm bg-white rounded">
+            <thead style="background-color:var(--c-negro); color:white">
               <tr>
-                <th style="width: 25%">Sede</th>
-                <th style="width: 45%">Dirección</th>
-                <th style="width: 30%" class="text-center">
-                  Teléfono / WhatsApp
-                </th>
+                <th scope="col" style="width:22%">Sede</th>
+                <th scope="col" style="width:43%">Dirección</th>
+                <th scope="col" style="width:20%" class="text-center">WhatsApp</th>
+                <th scope="col" style="width:15%" class="text-center">Mapa</th>
               </tr>
             </thead>
             <tbody>
@@ -119,12 +113,14 @@
                 <td class="fw-bold">Leguía</td>
                 <td>Av. Augusto B. Leguía 1170 – JLO</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51979914151"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>979 914 151
+                  <a href="https://wa.me/51979914151" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>979 914 151
+                  </a>
+                </td>
+                <td class="text-center">
+                  <a href="https://www.google.com/maps/search/Av+Augusto+Leguia+1170+JLO+Chiclayo"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver Leguía en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
@@ -132,12 +128,14 @@
                 <td class="fw-bold">Panamericana</td>
                 <td>Av. Leguía y Autopista Chiclayo</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51948585819"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>948 585 819
+                  <a href="https://wa.me/51948585819" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>948 585 819
+                  </a>
+                </td>
+                <td class="text-center">
+                  <a href="https://www.google.com/maps/search/Av+Leguia+Autopista+Chiclayo"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver Panamericana en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
@@ -145,12 +143,14 @@
                 <td class="fw-bold">Grau</td>
                 <td>Av. Miguel Grau 1188 – Urb. Café Perú</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51998160894"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>998 160 894
+                  <a href="https://wa.me/51998160894" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>998 160 894
+                  </a>
+                </td>
+                <td class="text-center">
+                  <a href="https://www.google.com/maps/search/Av+Miguel+Grau+1188+Chiclayo"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver Grau en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
@@ -158,22 +158,18 @@
           </table>
         </div>
 
-        <!-- ================= PIURA ================= -->
-        <h4 class="fw-bold text-danger mb-3">PIURA</h4>
+        <!-- ====== PIURA ====== -->
+        <h2 class="fw-bold text-danger mb-3">
+          <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>Piura
+        </h2>
         <div class="table-responsive mb-5">
-          <table
-            class="table table-striped table-hover align-middle shadow-sm bg-white rounded"
-          >
-            <thead
-              class="text-white"
-              style="background-color: var(--color-negro)"
-            >
+          <table class="table table-striped table-hover align-middle shadow-sm bg-white rounded">
+            <thead style="background-color:var(--c-negro); color:white">
               <tr>
-                <th style="width: 25%">Sede</th>
-                <th style="width: 45%">Dirección</th>
-                <th style="width: 30%" class="text-center">
-                  Teléfono / WhatsApp
-                </th>
+                <th scope="col" style="width:22%">Sede</th>
+                <th scope="col" style="width:43%">Dirección</th>
+                <th scope="col" style="width:20%" class="text-center">WhatsApp</th>
+                <th scope="col" style="width:15%" class="text-center">Mapa</th>
               </tr>
             </thead>
             <tbody>
@@ -181,25 +177,29 @@
                 <td class="fw-bold">Sánchez Cerro</td>
                 <td>Prol. Sánchez Cerro Mz. L Lt. 01</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51998160894"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>998 160 894
+                  <a href="https://wa.me/51998160894" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>998 160 894
+                  </a>
+                </td>
+                <td class="text-center">
+                  <a href="https://www.google.com/maps/search/Prolongacion+Sanchez+Cerro+Piura"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver Sánchez Cerro en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
               <tr>
-                <td class="fw-bold">Grau</td>
+                <td class="fw-bold">Tienda Grau</td>
                 <td>Av. Grau 1871 – Urb. Magisterial</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51999893018"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>999 893 018
+                  <a href="https://wa.me/51999893018" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>999 893 018
+                  </a>
+                </td>
+                <td class="text-center">
+                  <a href="https://www.google.com/maps/search/Av+Grau+1871+Piura"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver Tienda Grau en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
@@ -207,22 +207,18 @@
           </table>
         </div>
 
-        <!-- ================= LIMA ================= -->
-        <h4 class="fw-bold text-danger mb-3">LIMA</h4>
+        <!-- ====== LIMA ====== -->
+        <h2 class="fw-bold text-danger mb-3">
+          <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>Lima
+        </h2>
         <div class="table-responsive mb-4">
-          <table
-            class="table table-striped table-hover align-middle shadow-sm bg-white rounded"
-          >
-            <thead
-              class="text-white"
-              style="background-color: var(--color-negro)"
-            >
+          <table class="table table-striped table-hover align-middle shadow-sm bg-white rounded">
+            <thead style="background-color:var(--c-negro); color:white">
               <tr>
-                <th style="width: 25%">Sede</th>
-                <th style="width: 45%">Dirección</th>
-                <th style="width: 30%" class="text-center">
-                  Teléfono / WhatsApp
-                </th>
+                <th scope="col" style="width:22%">Sede</th>
+                <th scope="col" style="width:43%">Dirección</th>
+                <th scope="col" style="width:20%" class="text-center">WhatsApp</th>
+                <th scope="col" style="width:15%" class="text-center">Mapa</th>
               </tr>
             </thead>
             <tbody>
@@ -230,12 +226,14 @@
                 <td class="fw-bold">Santa Anita</td>
                 <td>Res. Santa Anita Mz. C-7 Lt. 14</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51996780629"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>996 780 629
+                  <a href="https://wa.me/51996780629" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>996 780 629
+                  </a>
+                </td>
+                <td class="text-center">
+                  <a href="https://www.google.com/maps/search/Residencial+Santa+Anita+Lima"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver Santa Anita en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
@@ -243,19 +241,32 @@
                 <td class="fw-bold">Naciones Unidas</td>
                 <td>Calle Naciones Unidas 1455 – Cercado</td>
                 <td class="text-center">
-                  <a
-                    href="https://wa.me/51952231650"
-                    target="_blank"
-                    class="text-danger text-decoration-none"
-                  >
-                    <i class="bi bi-whatsapp me-2"></i>952 231 650
+                  <a href="https://wa.me/51952231650" target="_blank" rel="noopener" class="text-danger text-decoration-none fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>952 231 650
+                  </a>
+                </td>
+                <td class="text-center">
+                  <a href="https://www.google.com/maps/search/Calle+Naciones+Unidas+1455+Lima"
+                     target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger" aria-label="Ver Naciones Unidas en Google Maps">
+                    <i class="bi bi-map-fill"></i>
                   </a>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
+
       </div>
     </div>
+
+    <!-- CTA FINAL -->
+    <div class="text-center mt-4 pt-3">
+      <p class="lead text-muted mb-3">¿No sabes cuál sede te queda más cerca?</p>
+      <a href="https://wa.me/51943189207?text=Hola%2C+quiero+saber+cu%C3%A1l+sede+me+queda+m%C3%A1s+cerca"
+         class="btn-rojo" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp me-1"></i> Consúltanos por WhatsApp
+      </a>
+    </div>
+
   </div>
 </section>

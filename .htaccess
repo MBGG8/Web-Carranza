@@ -1,10 +1,96 @@
+# =====================================================
+# CARRANZA SABE DE LLANTAS – .htaccess
+# Hostinger · Apache · SPA + Performance + Security
+# =====================================================
+
+Options -Indexes
+
+# =====================================================
+# 1. SPA ROUTING (History API)
+# =====================================================
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  
-  # Esta línea es la clave para subcarpetas
   RewriteBase /web/
-  
+
+  # Redirige HTTP → HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Quita www (ajusta si prefieres www)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # No aplicar a archivos o carpetas reales
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Todo lo demás → index.html (SPA)
   RewriteRule ^ index.html [L]
 </IfModule>
+
+# =====================================================
+# 2. COMPRESIÓN GZIP
+# =====================================================
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml image/svg+xml
+  AddOutputFilterByType DEFLATE font/ttf font/otf font/woff font/woff2
+</IfModule>
+
+# =====================================================
+# 3. CACHÉ DE NAVEGADOR
+# =====================================================
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # HTML – corto (contenido cambia)
+  ExpiresByType text/html                  "access plus 1 hour"
+
+  # CSS / JS – 1 semana
+  ExpiresByType text/css                   "access plus 1 week"
+  ExpiresByType application/javascript     "access plus 1 week"
+
+  # Imágenes – 1 mes
+  ExpiresByType image/jpeg                 "access plus 1 month"
+  ExpiresByType image/png                  "access plus 1 month"
+  ExpiresByType image/webp                 "access plus 1 month"
+  ExpiresByType image/svg+xml              "access plus 1 month"
+  ExpiresByType image/x-icon              "access plus 1 year"
+
+  # Fuentes – 1 año
+  ExpiresByType font/woff                  "access plus 1 year"
+  ExpiresByType font/woff2                 "access plus 1 year"
+</IfModule>
+
+# =====================================================
+# 4. HEADERS DE SEGURIDAD
+# =====================================================
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options   "nosniff"
+  Header always set X-Frame-Options          "SAMEORIGIN"
+  Header always set X-XSS-Protection        "1; mode=block"
+  Header always set Referrer-Policy         "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy      "geolocation=(), microphone=(), camera=()"
+
+  # Cache-Control para assets estáticos
+  <FilesMatch "\.(css|js|jpg|jpeg|png|gif|ico|webp|woff2?)$">
+    Header set Cache-Control "public, max-age=604800, immutable"
+  </FilesMatch>
+</IfModule>
+
+# =====================================================
+# 5. TIPOS MIME
+# =====================================================
+<IfModule mod_mime.c>
+  AddType font/woff2                    .woff2
+  AddType font/woff                     .woff
+  AddType image/webp                    .webp
+  AddType application/javascript        .js
+</IfModule>
+
+# =====================================================
+# 6. ERRORES PERSONALIZADOS
+# =====================================================
+ErrorDocument 404 /web/index.html
+ErrorDocument 403 /web/index.html

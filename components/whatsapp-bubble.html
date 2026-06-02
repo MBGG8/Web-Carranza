@@ -1,75 +1,86 @@
-<head>
-  <link rel="stylesheet" href="./css/whatsapp.css" />
-</head>
-<div class="wa-float-container" id="waContainer">
-  <div class="wa-label">
-    <strong>¿Necesita ayuda?</strong>
+<div class="wa-float-container" id="waContainer" role="complementary" aria-label="Chat WhatsApp">
+
+  <!-- Etiqueta de texto -->
+  <div class="wa-label" id="waLabel" aria-hidden="true">
+    <strong>¿Necesitas ayuda?</strong>
     <span>Chatea con nosotros</span>
   </div>
 
-  <div class="wa-panel" id="waPanel">
+  <!-- Panel de sedes -->
+  <div class="wa-panel" id="waPanel" role="dialog" aria-label="Selecciona una sede para chatear">
+
     <div class="wa-panel-header">
       <div class="wa-header-flex">
-        <i class="fa-brands fa-whatsapp wa-header-icon"></i>
+        <i class="fa-brands fa-whatsapp wa-header-icon" aria-hidden="true"></i>
         <div class="wa-header-texts">
           <h3>Atención al Cliente</h3>
-          <p>Selecciona una sede para iniciar chat.</p>
+          <p>Selecciona una sede para iniciar.</p>
         </div>
       </div>
     </div>
-    <div class="wa-response-text">Suelen responder en menos de 5 minutos</div>
+
+    <div class="wa-response-text">
+      <i class="bi bi-clock me-1"></i> Suelen responder en menos de 5 minutos
+    </div>
 
     <div class="wa-panel-body">
+
+      <!-- TRUJILLO -->
       <div class="wa-item">
-        <div class="wa-city" data-target="trujillo">
-          📍 Trujillo <i class="fa-solid fa-chevron-down"></i>
+        <div class="wa-city" data-target="trujillo" role="button" tabindex="0"
+             aria-expanded="false" aria-controls="trujillo">
+          📍 Trujillo <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
         </div>
         <div class="wa-sedes" id="trujillo">
-          <a href="https://wa.link/sdodzs" target="_blank">América Sur</a>
-          <a href="https://wa.link/jp2cw1" target="_blank">Vallejo</a>
-          <a href="https://wa.link/jp2cw1" target="_blank">Natasha Alta</a>
+          <a href="https://wa.me/51943189207?text=Hola+sede+Am%C3%A9rica+Sur%2C+necesito+informaci%C3%B3n" target="_blank" rel="noopener">América Sur</a>
+          <a href="https://wa.me/51960809933?text=Hola+sede+Vallejo%2C+necesito+informaci%C3%B3n"         target="_blank" rel="noopener">Vallejo</a>
+          <a href="https://wa.me/51999893038?text=Hola+sede+Natasha%2C+necesito+informaci%C3%B3n"         target="_blank" rel="noopener">Natasha Alta</a>
         </div>
       </div>
 
+      <!-- CHICLAYO -->
       <div class="wa-item">
-        <div class="wa-city" data-target="chiclayo">
-          📍 Chiclayo <i class="fa-solid fa-chevron-down"></i>
+        <div class="wa-city" data-target="chiclayo" role="button" tabindex="0"
+             aria-expanded="false" aria-controls="chiclayo">
+          📍 Chiclayo <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
         </div>
         <div class="wa-sedes" id="chiclayo">
-          <a href="https://wa.link/ved1d1" target="_blank">Leguía</a>
-          <a href="https://wa.link/r4rn3d" target="_blank">Panamericana</a>
-          <a href="https://wa.link/c84pnn" target="_blank">Grau</a>
+          <a href="https://wa.me/51979914151?text=Hola+sede+Legu%C3%ADa%2C+necesito+informaci%C3%B3n"         target="_blank" rel="noopener">Leguía</a>
+          <a href="https://wa.me/51948585819?text=Hola+sede+Panamericana%2C+necesito+informaci%C3%B3n"         target="_blank" rel="noopener">Panamericana</a>
+          <a href="https://wa.me/51998160894?text=Hola+sede+Grau+Chiclayo%2C+necesito+informaci%C3%B3n"       target="_blank" rel="noopener">Grau</a>
         </div>
       </div>
 
+      <!-- PIURA -->
       <div class="wa-item">
-        <div class="wa-city" data-target="piura">
-          📍 Piura <i class="fa-solid fa-chevron-down"></i>
+        <div class="wa-city" data-target="piura" role="button" tabindex="0"
+             aria-expanded="false" aria-controls="piura">
+          📍 Piura <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
         </div>
         <div class="wa-sedes" id="piura">
-          <a href="https://wa.link/c84pnn" target="_blank">Sánchez Cerro</a>
-          <a href="https://wa.link/4b8z78" target="_blank">Tienda Grau</a>
+          <a href="https://wa.me/51998160894?text=Hola+sede+S%C3%A1nchez+Cerro%2C+necesito+informaci%C3%B3n" target="_blank" rel="noopener">Sánchez Cerro</a>
+          <a href="https://wa.me/51999893018?text=Hola+sede+Tienda+Grau%2C+necesito+informaci%C3%B3n"         target="_blank" rel="noopener">Tienda Grau</a>
         </div>
       </div>
 
+      <!-- LIMA -->
       <div class="wa-item">
-        <div class="wa-city" data-target="lima">
-          📍 Lima <i class="fa-solid fa-chevron-down"></i>
+        <div class="wa-city" data-target="lima" role="button" tabindex="0"
+             aria-expanded="false" aria-controls="lima">
+          📍 Lima <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
         </div>
         <div class="wa-sedes" id="lima">
-          <a href="https://wa.link/le6fl8" target="_blank">Santa Anita</a>
-          <a href="https://wa.link/x7hqgk" target="_blank">Naciones Unidas</a>
+          <a href="https://wa.me/51996780629?text=Hola+sede+Santa+Anita%2C+necesito+informaci%C3%B3n"         target="_blank" rel="noopener">Santa Anita</a>
+          <a href="https://wa.me/51952231650?text=Hola+sede+Naciones+Unidas%2C+necesito+informaci%C3%B3n"     target="_blank" rel="noopener">Naciones Unidas</a>
         </div>
       </div>
-    </div>
-  </div>
 
-  <button
-    id="waToggle"
-    class="wa-float-btn"
-    type="button"
-    aria-label="Abrir WhatsApp"
-  >
-    <i class="fa-brands fa-whatsapp" id="waIcon"></i>
+    </div><!-- .wa-panel-body -->
+  </div><!-- .wa-panel -->
+
+  <!-- Botón flotante -->
+  <button id="waToggle" class="wa-float-btn" type="button" aria-label="Abrir chat WhatsApp" aria-expanded="false">
+    <i class="fa-brands fa-whatsapp" id="waIcon" aria-hidden="true"></i>
   </button>
+
 </div>

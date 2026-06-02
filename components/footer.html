@@ -1,52 +1,59 @@
-<head>
-  <link rel="stylesheet" href="./css/footer.css" />
-</head>
-<footer class="site-footer">
-  <div class="container-fluid px-5">
-    <div class="row footer-top justify-content-center">
-      <div class="col-lg-4 col-md-6 footer-center">
-        <!-- LOGO -->
-        <a href="/" aria-label="Inicio - Carranza Sabe de Llantas">
-          <img
-            src="img/logo.png"
-            alt="Carranza Sabe de Llantas - Trujillo"
-            class="footer-logo"
-          />
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-7">
+
+        <a href="/web/" class="nav-link-custom d-inline-block mb-3" aria-label="Inicio – Carranza Sabe de Llantas">
+          <img src="./img/logo.png"
+               alt="Carranza Sabe de Llantas"
+               class="footer-logo"
+               width="180" height="75"
+               loading="lazy" />
         </a>
 
-        <!-- DESCRIPCIÓN -->
         <p class="footer-text">
-          Más de <strong>20 años de experiencia</strong> brindando alineamiento,
-          balanceo y servicios automotrices con calidad y confianza.
+          Más de <strong>20 años de experiencia</strong> brindando alineamiento, balanceo
+          y venta de llantas con calidad y confianza en todo el Perú.
         </p>
 
-        <!-- REDES -->
+        <!-- Redes sociales -->
         <div class="footer-social">
-          <a
-            href="https://www.facebook.com/carranzasisabedellantas"
-            target="_blank"
-            aria-label="Facebook Carranza Sabe de Llantas"
-          >
-            <i class="fab fa-facebook-f"></i>
+          <a href="https://www.facebook.com/carranzasisabedellantas"
+             target="_blank" rel="noopener"
+             aria-label="Facebook de Carranza Sabe de Llantas">
+            <i class="fab fa-facebook-f" aria-hidden="true"></i>
           </a>
-
-          <a
-            href="https://wa.me/51943189207"
-            target="_blank"
-            aria-label="WhatsApp Carranza Sabe de Llantas"
-          >
-            <i class="fab fa-whatsapp"></i>
+          <a href="https://wa.me/51943189207"
+             target="_blank" rel="noopener"
+             aria-label="WhatsApp de Carranza Sabe de Llantas">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
           </a>
         </div>
+
+        <!-- Links rápidos -->
+        <nav aria-label="Links del footer">
+          <ul class="list-inline mb-3" style="font-size:.88rem; color:#aaa">
+            <li class="list-inline-item"><a href="/web/nosotros" class="nav-link-custom text-secondary text-decoration-none">Nosotros</a></li>
+            <li class="list-inline-item">·</li>
+            <li class="list-inline-item"><a href="/web/contacto" class="nav-link-custom text-secondary text-decoration-none">Sedes</a></li>
+            <li class="list-inline-item">·</li>
+            <li class="list-inline-item"><a href="https://wa.me/51943189207" class="text-secondary text-decoration-none" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </nav>
+
       </div>
     </div>
 
-    <!-- DIVISOR -->
     <hr class="footer-divider" />
 
-    <!-- COPYRIGHT -->
     <div class="footer-bottom">
-      <p>© 2025 Carranza Sabe de Llantas</p>
+      <p>© <span id="year"></span> Carranza Sabe de Llantas · Neumáticos Chiclayo EIRL</p>
     </div>
+
   </div>
 </footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>

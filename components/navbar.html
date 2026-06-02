@@ -1,61 +1,42 @@
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<nav class="navbar navbar-expand-lg navbar-dark navbar-carranza sticky-top" id="main-navbar" aria-label="Navegación principal">
+  <div class="container">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
-
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-  />  
-  <link rel="stylesheet" href="./css/navbar.css" />
-  <title>Sobre Nosotros - Carranza Sabe de Llantas</title>
-</head>
-<nav
-  class="navbar navbar-expand-lg navbar-dark bg-dark-custom shadow-lg sticky-top"
-  id="main-navbar"
->
-  <div class="container-fluid container-xl">
-    <a class="navbar-brand" href="./inicio">
-      <img
-        src="./img/logo.png"
-        alt="Logo de la Empresa"
-        class="app-logo me-2"
-      />
+    <a class="navbar-brand nav-link-custom" href="/web/" aria-label="Carranza Sabe de Llantas – Inicio">
+      <img src="./img/logo.png"
+           alt="Carranza Sabe de Llantas – Logo"
+           class="app-logo"
+           width="120" height="50"
+           loading="eager" />
     </a>
 
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarNav"
-      aria-controls="navbarNav"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Abrir menú">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-      <ul class="navbar-nav">
+      <ul class="navbar-nav gap-1">
         <li class="nav-item">
-          <a class="nav-link nav-link-custom" href="./inicio">Inicio</a>
+          <a class="nav-link nav-link-custom" href="/web/">Inicio</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link nav-link-custom" href="./nosotros">Nosotros</a>
+          <a class="nav-link nav-link-custom" href="/web/nosotros">Nosotros</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link nav-link-custom" href="./contacto">Contacto</a>
+          <a class="nav-link nav-link-custom" href="/web/contacto">Sedes</a>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn-rojo nav-link-custom py-2 px-3"
+             href="https://wa.me/51943189207?text=Hola%2C+quiero+cotizar+llantas"
+             target="_blank" rel="noopener"
+             aria-label="Cotizar por WhatsApp">
+            <i class="bi bi-whatsapp me-1"></i> Cotizar
+          </a>
         </li>
       </ul>
     </div>

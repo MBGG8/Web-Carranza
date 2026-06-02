@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /web/
+
+# Bloquear archivos internos
+Disallow: /web/components/
+Disallow: /web/pages/
+
+# Sitemap
+Sitemap: https://neumaticoschiclayo.pe/web/sitemap.xml
