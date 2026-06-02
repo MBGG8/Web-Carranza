@@ -349,8 +349,10 @@ const Recaptcha = {
    ===================================================== */
 const Bootstrap = {
   initTooltips() {
+    if (!window.bootstrap) return;
+
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
-      new window.bootstrap?.Tooltip(el);
+      new window.bootstrap.Tooltip(el);
     });
   }
 };
